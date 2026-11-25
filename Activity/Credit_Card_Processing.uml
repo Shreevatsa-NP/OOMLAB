@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Model xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="model" name="Credit_Card_Processing">
+  <packagedElement xmi:type="uml:Activity" xmi:id="act" name="Credit_Card_Processing">
+    <node xmi:type="uml:InitialNode" xmi:id="n_s" name="InitialNode_s" inPartition="p0" outgoing="e0"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_a" name="Insert card &amp; PIN" inPartition="p0" incoming="e0" outgoing="e1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_b" name="Validate card &amp; PIN" inPartition="p1" incoming="e1" outgoing="e2"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="n_d" name="Valid?" inPartition="p1" incoming="e2" outgoing="e3 e5"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_er" name="Show error" inPartition="p0" incoming="e3" outgoing="e4"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="n_f1" name="ActivityFinalNode_f1" inPartition="p0" incoming="e4"/>
+    <node xmi:type="uml:ForkNode" xmi:id="n_fk" name="ForkNode_fk" inPartition="p1" incoming="e5" outgoing="e6 e7"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_fr" name="Fraud check" inPartition="p1" incoming="e6" outgoing="e8"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_vb" name="Verify balance" inPartition="p2" incoming="e7" outgoing="e9"/>
+    <node xmi:type="uml:JoinNode" xmi:id="n_jn" name="JoinNode_jn" inPartition="p1" incoming="e8 e9" outgoing="e10"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="n_ok" name="All OK?" inPartition="p1" incoming="e10" outgoing="e11 e13"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_dec" name="Transaction declined" inPartition="p0" incoming="e11" outgoing="e12"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="n_f2" name="ActivityFinalNode_f2" inPartition="p0" incoming="e12"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_deb" name="Debit amount" inPartition="p2" incoming="e13" outgoing="e14"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_rec" name="Record transaction" inPartition="p1" incoming="e14" outgoing="e15"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_con" name="Receive confirmation" inPartition="p0" incoming="e15" outgoing="e16"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="n_f3" name="ActivityFinalNode_f3" inPartition="p0" incoming="e16"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e0" source="n_s" target="n_a"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e1" source="n_a" target="n_b"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e2" source="n_b" target="n_d"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e3" source="n_d" target="n_er"><guard xmi:type="uml:LiteralString" xmi:id="e3_g" value="No"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e4" source="n_er" target="n_f1"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e5" source="n_d" target="n_fk"><guard xmi:type="uml:LiteralString" xmi:id="e5_g" value="Yes"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e6" source="n_fk" target="n_fr"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e7" source="n_fk" target="n_vb"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e8" source="n_fr" target="n_jn"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e9" source="n_vb" target="n_jn"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e10" source="n_jn" target="n_ok"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e11" source="n_ok" target="n_dec"><guard xmi:type="uml:LiteralString" xmi:id="e11_g" value="No"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e12" source="n_dec" target="n_f2"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e13" source="n_ok" target="n_deb"><guard xmi:type="uml:LiteralString" xmi:id="e13_g" value="Yes"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e14" source="n_deb" target="n_rec"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e15" source="n_rec" target="n_con"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e16" source="n_con" target="n_f3"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p0" name="Customer" node="n_s n_a n_er n_f1 n_dec n_f2 n_con n_f3"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p1" name="System" node="n_b n_d n_fk n_fr n_jn n_ok n_rec"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p2" name="Bank" node="n_vb n_deb"/>
+  </packagedElement>
+</uml:Model>

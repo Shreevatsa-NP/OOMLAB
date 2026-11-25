@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Model xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="model" name="Hotel_Reservation">
+  <packagedElement xmi:type="uml:Activity" xmi:id="act" name="Hotel_Reservation">
+    <node xmi:type="uml:InitialNode" xmi:id="n_s" name="InitialNode_s" inPartition="p0" outgoing="e0"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_a" name="Request room" inPartition="p0" incoming="e0" outgoing="e1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_b" name="Check availability" inPartition="p1" incoming="e1" outgoing="e2"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="n_d" name="Available?" inPartition="p1" incoming="e2" outgoing="e3 e5"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_no" name="Inform guest: no room" inPartition="p0" incoming="e3" outgoing="e4"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="n_f1" name="ActivityFinalNode_f1" inPartition="p0" incoming="e4"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_c" name="Create reservation" inPartition="p1" incoming="e5" outgoing="e6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_e" name="Update room status" inPartition="p2" incoming="e6" outgoing="e7"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_g" name="Confirm reservation" inPartition="p1" incoming="e7" outgoing="e8"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_h" name="Arrive &amp; check in" inPartition="p0" incoming="e8" outgoing="e9"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_i" name="Handle check-in" inPartition="p1" incoming="e9" outgoing="e10"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_j" name="Generate bill" inPartition="p2" incoming="e10" outgoing="e11"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_k" name="Check out" inPartition="p0" incoming="e11" outgoing="e12"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_l" name="Get bill details" inPartition="p1" incoming="e12" outgoing="e13"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_m" name="Make payment" inPartition="p0" incoming="e13" outgoing="e14"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_n" name="Update payment &amp; room" inPartition="p2" incoming="e14" outgoing="e15"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_o" name="Issue receipt" inPartition="p1" incoming="e15" outgoing="e16"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="n_f2" name="ActivityFinalNode_f2" inPartition="p1" incoming="e16"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e0" source="n_s" target="n_a"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e1" source="n_a" target="n_b"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e2" source="n_b" target="n_d"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e3" source="n_d" target="n_no"><guard xmi:type="uml:LiteralString" xmi:id="e3_g" value="No"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e4" source="n_no" target="n_f1"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e5" source="n_d" target="n_c"><guard xmi:type="uml:LiteralString" xmi:id="e5_g" value="Yes"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e6" source="n_c" target="n_e"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e7" source="n_e" target="n_g"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e8" source="n_g" target="n_h"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e9" source="n_h" target="n_i"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e10" source="n_i" target="n_j"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e11" source="n_j" target="n_k"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e12" source="n_k" target="n_l"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e13" source="n_l" target="n_m"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e14" source="n_m" target="n_n"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e15" source="n_n" target="n_o"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e16" source="n_o" target="n_f2"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p0" name="Guest" node="n_s n_a n_no n_f1 n_h n_k n_m"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p1" name="Receptionist" node="n_b n_d n_c n_g n_i n_l n_o n_f2"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p2" name="System" node="n_e n_j n_n"/>
+  </packagedElement>
+</uml:Model>

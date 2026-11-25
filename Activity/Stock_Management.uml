@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Model xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="model" name="Stock_Management">
+  <packagedElement xmi:type="uml:Activity" xmi:id="act" name="Stock_Management">
+    <node xmi:type="uml:InitialNode" xmi:id="n_s" name="InitialNode_s" inPartition="p0" outgoing="e0"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_a" name="Add product to sale" inPartition="p0" incoming="e0" outgoing="e1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_b" name="Check availability" inPartition="p1" incoming="e1" outgoing="e2"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="n_d" name="In stock?" inPartition="p1" incoming="e2" outgoing="e3 e5"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_out" name="Out of stock notice" inPartition="p0" incoming="e3" outgoing="e4"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="n_f1" name="ActivityFinalNode_f1" inPartition="p0" incoming="e4"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_add" name="Add item, get amount" inPartition="p1" incoming="e5" outgoing="e6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_rec" name="Record transaction" inPartition="p0" incoming="e6" outgoing="e7"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_up" name="Update stock" inPartition="p1" incoming="e7" outgoing="e8"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="n_low" name="Low stock?" inPartition="p1" incoming="e8" outgoing="e9 e10"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_po" name="Create purchase order" inPartition="p2" incoming="e9" outgoing="e11"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_rs" name="Receive stock, update" inPartition="p1" incoming="e11" outgoing="e12"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="n_f2" name="ActivityFinalNode_f2" inPartition="p0" incoming="e10 e12"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e0" source="n_s" target="n_a"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e1" source="n_a" target="n_b"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e2" source="n_b" target="n_d"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e3" source="n_d" target="n_out"><guard xmi:type="uml:LiteralString" xmi:id="e3_g" value="No"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e4" source="n_out" target="n_f1"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e5" source="n_d" target="n_add"><guard xmi:type="uml:LiteralString" xmi:id="e5_g" value="Yes"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e6" source="n_add" target="n_rec"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e7" source="n_rec" target="n_up"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e8" source="n_up" target="n_low"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e9" source="n_low" target="n_po"><guard xmi:type="uml:LiteralString" xmi:id="e9_g" value="Yes"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e10" source="n_low" target="n_f2"><guard xmi:type="uml:LiteralString" xmi:id="e10_g" value="No"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e11" source="n_po" target="n_rs"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e12" source="n_rs" target="n_f2"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p0" name="Staff" node="n_s n_a n_out n_f1 n_rec n_f2"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p1" name="System" node="n_b n_d n_add n_up n_low n_rs"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p2" name="Admin" node="n_po"/>
+  </packagedElement>
+</uml:Model>

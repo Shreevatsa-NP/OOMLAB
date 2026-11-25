@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Model xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="model" name="Library_Management">
+  <packagedElement xmi:type="uml:Activity" xmi:id="act" name="Library_Management">
+    <node xmi:type="uml:InitialNode" xmi:id="n_s" name="InitialNode_s" inPartition="p0" outgoing="e0"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_a" name="Request book" inPartition="p0" incoming="e0" outgoing="e1"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_b" name="Check availability" inPartition="p1" incoming="e1" outgoing="e2"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="n_d" name="Available?" inPartition="p1" incoming="e2" outgoing="e3 e5"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_na" name="Not available" inPartition="p0" incoming="e3" outgoing="e4"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="n_f1" name="ActivityFinalNode_f1" inPartition="p0" incoming="e4"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_c" name="Issue book" inPartition="p1" incoming="e5" outgoing="e6"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_e" name="Create loan; mark Issued" inPartition="p2" incoming="e6" outgoing="e7"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_g" name="Return book" inPartition="p0" incoming="e7" outgoing="e8"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_h" name="Collect book" inPartition="p1" incoming="e8" outgoing="e9"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_i" name="Check due date" inPartition="p2" incoming="e9" outgoing="e10"/>
+    <node xmi:type="uml:DecisionNode" xmi:id="n_o" name="Overdue?" inPartition="p2" incoming="e10" outgoing="e11 e12"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_fine" name="Calculate fine" inPartition="p2" incoming="e11" outgoing="e13"/>
+    <node xmi:type="uml:MergeNode" xmi:id="n_m" name="MergeNode_m" inPartition="p2" incoming="e12 e13" outgoing="e14"/>
+    <node xmi:type="uml:OpaqueAction" xmi:id="n_cl" name="Close loan; book free" inPartition="p2" incoming="e14" outgoing="e15"/>
+    <node xmi:type="uml:ActivityFinalNode" xmi:id="n_f2" name="ActivityFinalNode_f2" inPartition="p2" incoming="e15"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e0" source="n_s" target="n_a"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e1" source="n_a" target="n_b"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e2" source="n_b" target="n_d"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e3" source="n_d" target="n_na"><guard xmi:type="uml:LiteralString" xmi:id="e3_g" value="No"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e4" source="n_na" target="n_f1"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e5" source="n_d" target="n_c"><guard xmi:type="uml:LiteralString" xmi:id="e5_g" value="Yes"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e6" source="n_c" target="n_e"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e7" source="n_e" target="n_g"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e8" source="n_g" target="n_h"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e9" source="n_h" target="n_i"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e10" source="n_i" target="n_o"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e11" source="n_o" target="n_fine"><guard xmi:type="uml:LiteralString" xmi:id="e11_g" value="Yes"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e12" source="n_o" target="n_m"><guard xmi:type="uml:LiteralString" xmi:id="e12_g" value="No"/></edge>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e13" source="n_fine" target="n_m"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e14" source="n_m" target="n_cl"/>
+    <edge xmi:type="uml:ControlFlow" xmi:id="e15" source="n_cl" target="n_f2"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p0" name="Member" node="n_s n_a n_na n_f1 n_g"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p1" name="Librarian" node="n_b n_d n_c n_h"/>
+    <group xmi:type="uml:ActivityPartition" xmi:id="p2" name="System" node="n_e n_i n_o n_fine n_m n_cl n_f2"/>
+  </packagedElement>
+</uml:Model>
